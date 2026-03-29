@@ -1,0 +1,853 @@
+ <!doctype html>
+<html lang="en" style="height: 100%;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tahamid Alif | Brand Activation & Marketing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --blue: #4285F4;
+      --green: #34A853;
+      --yellow: #FBBC05;
+      --red: #EA4335;
+      --text: #333;
+      --light: #ffffff;
+      --soft: #f5f7fa;
+      --dark: #0f1419;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Open Sans', sans-serif;
+      background: white;
+      color: var(--text);
+    }
+
+    body {
+      padding-top: 100px;
+      overflow-y: auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--green) 0%, #2d8659 100%);
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideInLeft 0.6s ease-out;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      font-weight: 900;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .brand h2 {
+      color: white;
+      font-family: Montserrat;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+      font-weight: 900;
+    }
+
+    /* Hamburger Button - Hidden on Desktop */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1001; 
+    }
+
+    .hamburger span {
+      display: block;
+      width: 28px;
+      height: 3px;
+      background-color: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      padding: 6px;
+      border-radius: 40px;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      animation: slideInRight 0.6s ease-out;
+      gap: 5px;
+    }
+
+    .nav-btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: transparent;
+      color: #555;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: white;
+      transform: translateY(-2px);
+      background: var(--blue);
+    }
+
+    .nav-btn.active { background: var(--blue); color: white; }
+    .nav-btn:nth-child(2).active { background: var(--green); }
+    .nav-btn:nth-child(3).active { background: var(--yellow); color: #333; }
+    .nav-btn:nth-child(4).active { background: var(--red); }
+
+    section {
+      padding: 4rem 5%;
+      min-height: 70%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 2rem;
+      font-family: Montserrat;
+      color: var(--green);
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3rem;
+      align-items: center;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .hero > div:first-child {
+      animation: slideInLeft 0.7s ease-out;
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 350px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 6px solid var(--green);
+      box-shadow: 0 10px 40px rgba(52, 168, 83, 0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .hero img:hover {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 15px 50px rgba(52, 168, 83, 0.3);
+    }
+
+    .hero-text {
+      animation: slideInRight 0.7s ease-out;
+    }
+
+    .hero-text h1 {
+      font-size: 2.6rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Montserrat', serif;
+      font-weight: 900;
+      color: #000;
+      line-height: 1.2;
+    }
+
+    .hero-text h2 {
+      font-size: 1.5rem;
+      color: var(--blue);
+      margin-bottom: 1rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .hero-text p {
+      color: #555;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      padding: 12px 26px;
+      color: white;
+      font-weight: 700;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      font-size: 0.95rem;
+      border: none;
+    }
+
+    .blue { background: var(--blue); }
+    .green { background: var(--green); }
+    .yellow { background: var(--yellow); color: #333; }
+    .red { background: var(--red); }
+    .dark { background: var(--dark); }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 1.5rem;
+      border-top: 6px solid var(--blue);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:nth-child(4n+2) { border-color: var(--green); }
+    .card:nth-child(4n+3) { border-color: var(--yellow); }
+    .card:nth-child(4n+4) { border-color: var(--red); }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      background-color: #eee;
+    }
+
+    /* Side-scroll container for multiple images */
+    .scroll-img-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      margin-bottom: 1rem;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px; /* space for scrollbar */
+      border-radius: 10px;
+    }
+    
+    .scroll-img-container .card-img {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      margin-bottom: 0;
+    }
+    
+    .scroll-img-container::-webkit-scrollbar {
+      height: 6px;
+    }
+    .scroll-img-container::-webkit-scrollbar-track {
+      background: #eee;
+      border-radius: 10px;
+    }
+    .scroll-img-container::-webkit-scrollbar-thumb {
+      background: var(--blue);
+      border-radius: 10px;
+    }
+    .card:nth-child(4n+4) .scroll-img-container::-webkit-scrollbar-thumb {
+      background: var(--red);
+    }
+
+    .card h3 {
+      font-family: Montserrat;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #222;
+    }
+
+    .card h4 {
+      font-size: 0.95rem;
+      color: var(--blue);
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #666;
+      line-height: 1.6;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .card ul {
+      list-style-position: inside;
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Card "View Details" Button Styling */
+    .card-btn {
+      margin-top: auto; /* Pushes button to the bottom */
+      align-self: flex-start;
+      padding: 8px 22px;
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 1.5rem;
+    }
+
+    /* Match button colors to card top borders */
+    .card:nth-child(4n+2) .card-btn { border-color: var(--green); color: var(--green); }
+    .card:nth-child(4n+3) .card-btn { border-color: var(--yellow); color: #d49a00; }
+    .card:nth-child(4n+4) .card-btn { border-color: var(--red); color: var(--red); }
+
+    .card-btn:hover { background: var(--blue); color: white !important; }
+    .card:nth-child(4n+2) .card-btn:hover { background: var(--green); }
+    .card:nth-child(4n+3) .card-btn:hover { background: var(--yellow); }
+    .card:nth-child(4n+4) .card-btn:hover { background: var(--red); }
+
+    .impact-container {
+      margin-top: 3rem;
+    }
+
+    .impact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .impact div {
+      padding: 30px 25px;
+      border-radius: 15px;
+      color: white;
+      font-weight: 700;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact div:nth-child(1) { background: linear-gradient(135deg, var(--blue), #2763c4); }
+    .impact div:nth-child(2) { background: linear-gradient(135deg, var(--green), #2d8659); }
+    .impact div:nth-child(3) { background: linear-gradient(135deg, var(--yellow), #e6a500); color: #333; }
+    .impact div:nth-child(4) { background: linear-gradient(135deg, var(--red), #d22e1e); }
+
+    .impact div:hover { transform: translateY(-8px); }
+
+    .impact h2 {
+      font-size: 2.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .impact p {
+      position: relative;
+      z-index: 1;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .skill-pill {
+      background: var(--soft);
+      color: var(--text);
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+      background: white;
+    }
+
+    .contact-wrapper {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--soft);
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    
+    .contact-wrapper p {
+      margin-bottom: 2rem;
+      color: #555;
+      font-size: 1.1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    footer {
+      background: linear-gradient(135deg, var(--dark) 0%, #1a1f28 100%);
+      text-align: center;
+      padding: 3rem 2rem;
+      margin-top: 2rem;
+      color: #e0e0e0;
+    }
+
+    footer h2 {
+      font-family: Montserrat;
+      color: white;
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    footer p { margin: 0.5rem 0; font-size: 0.95rem; }
+    footer a { color: var(--green); text-decoration: none; font-weight: 600; }
+    footer a:hover { color: var(--blue); text-decoration: underline; }
+
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==========================================
+       MOBILE RESPONSIVENESS & HAMBURGER MENU 
+       ========================================== */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero > div:first-child { order: -1; display: flex; justify-content: center; }
+      .hero-text h1 { font-size: 2.2rem; }
+      
+      header { 
+        padding: 1rem 5%;
+      }
+      
+      /* Show hamburger */
+      .hamburger { 
+        display: flex; 
+      }
+      
+      /* Hamburger Animation (Active State) */
+      .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+      /* Mobile Navigation Menu Dropdown */
+      .nav-container { 
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        transform: translateY(-150%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        z-index: 999;
+      }
+
+      /* Slide down when active */
+      .nav-container.show {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-btn { 
+        text-align: center;
+        padding: 14px; 
+        font-size: 14px; 
+        border-radius: 10px;
+      }
+
+      section { padding: 3rem 4%; min-height: auto; }
+      .section-title { font-size: 1.8rem; }
+      .impact { grid-template-columns: repeat(2, 1fr); }
+      .btn { padding: 10px 18px; font-size: 0.9rem; margin-right: 5px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand h2 { font-size: 1.1rem; }
+      .hero-text h1 { font-size: 1.8rem; }
+      .impact { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .contact-wrapper { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img class="logo" src="https://mbstucc.com/mbstucc-asset-library/_assets/media/e03aa951a79c6544f95f8eafe0c88533.jpg" alt="Tahamid Alif" loading="lazy">
+      <h2>Tahamid Alif</h2>
+    </div>
+    
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-container" id="nav-menu">
+      <a href="#home" class="nav-btn active">Home</a> 
+      <a href="#campaigns" class="nav-btn">Field Campaigns</a> 
+      <a href="#experience" class="nav-btn">Experience</a> 
+      <a href="#skills" class="nav-btn">Skills & Impact</a> 
+      <a href="#contact" class="nav-btn">Contact</a>
+    </div>
+  </header>
+
+  <section id="home">
+    <div class="hero">
+      <div>
+        <img src="https://mbstucc.com/mbstucc-asset-library/_assets/media/e03aa951a79c6544f95f8eafe0c88533.jpg" alt="Tahamid Alif" loading="lazy">
+      </div>
+      <div class="hero-text">
+        <h1>Tahamid Alif</h1>
+        <h2>Brand Activation & Marketing Enthusiast</h2>
+        <p><strong>FMCG Intern | Field Campaign Execution | Community Awareness Programs | Led 40+ Events</strong></p>
+        <p>Passionate about driving community impact through strategic field campaigns, stakeholder coordination, and localized brand activations. Proven track record in organizing awareness programs and managing multi-layered events.</p>
+        
+        <a class="btn blue" href="#campaigns">View Campaigns</a> 
+        <a class="btn yellow" href="https://drive.google.com/uc?export=download&id=1PRvOACelONi_1jsk_SRKVnkepQ9jZtWk">Download CV</a> 
+        <a class="btn green" href="#contact">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="campaigns">
+    <h2 class="section-title">Field Activation & Campaigns</h2>
+    <div class="grid">
+      
+      <div class="card">
+        <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774784869/484235940_1059896246153208_27375176274363334_n_vtcmws.jpg" alt="Healthy Food, Fair Price Campaign">
+        <h3>Healthy Food, Fair Price Campaign</h3>
+        <h4>Location: Santosh Bazar, Tangail</h4>
+        <p><strong>Focus:</strong> Food Adulteration Awareness & Community Engagement</p>
+        <p><strong>Role:</strong> Campaign Coordination</p>
+        <p><strong>Impact:</strong> Achieved widespread community awareness regarding food safety by directly engaging with local vendors and consumers in highly active market environments. As the Campaign Coordinator, I personally visited and evaluated around 105 local grocery shops and roadside hotels. During this project, We Trained vendors on identifying chemical additives and helped consumers understand their rights to fair pricing.</p>
+        <a href="https://web.facebook.com/share/p/188c4drR1k/" target="_blank" class="card-btn">View Details</a>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774784978/484119265_1061174942692005_7188247872961621310_n_s7fsp3.jpg" alt="Mosquito & Mpox Awareness Campaign">
+        <h3>Mosquito & Mpox Awareness</h3>
+        <h4>Location: Rural Tangail Areas</h4>
+        <p><strong>Audience:</strong> Children & Elderly</p>
+        <p><strong>Role:</strong> Field Coordination & Execution</p>
+        <p><strong>Impact:</strong> Executed grassroots health education programs targeting vulnerable demographics to ensure proactive community hygiene; conducted home-to-home surveys on mosquito prevention awareness in 60+ rural homes and displayed Mpox awareness posters to promote preventive health practices.</p>
+        <a href="https://web.facebook.com/share/p/18LzZsYyV6/" target="_blank" class="card-btn">View Details</a>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774785328/469847650_122129333576513093_2687434673521129245_n_itrfyy.jpg" alt="ICT Awareness Bootcamp">
+        <h3>ICT Awareness Bootcamp</h3>
+        <h4>Location: Kumudini Government College, Tangail</h4>
+        <p><strong>Focus:</strong> Digital Literacy for Females</p>
+        <p><strong>Role:</strong> Lead Organizer</p>
+        <p><strong>Impact:</strong> Empowered female students with foundational digital productivity skills, bridging the digital divide in educational settings.</p>
+        <a href="https://web.facebook.com/share/p/17pqFDNESE/" target="_blank" class="card-btn">View Details</a>
+      </div>
+
+      <div class="card">
+        <div class="scroll-img-container">
+          <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774785505/566218282_800155079406559_3664210107158394516_n_htoicu.jpg" alt="Rabies Awareness & Vaccination Camp Image 1">
+          <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774785507/569331690_1241958491280315_1347276991893522903_n_tys1fy.jpg" alt="Rabies Awareness & Vaccination Camp Image 2">
+        </div>
+        <h3>Rabies Awareness & Vaccination Camp</h3>
+        <h4>Location: MBSTU Campus</h4>
+        <p>MBSTU Career Club, in collaboration with Animal Welfare and Rescue Society, successfully organized the Free Rabies Awareness & Vaccination Camp at Mawlana Bhashani Science and Technology University on October 19, 2025. This initiative aimed to raise awareness about rabies prevention and ensure the safety of both pets and people. 60+ adorable dogs and cats received their free rabies vaccinations, contributing to a healthier and safer community.</p>
+        <a href="https://dailyinqilab.com/campus/news/821787" target="_blank" class="card-btn">View Details</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="media" style="text-align: center; display: flex; flex-direction: column; align-items: center; padding-top: 1rem;">
+    
+    <h2 class="section-title">My Interview with Lead Academy</h2>
+    
+    <div style="margin-bottom: 25px; width: 100%; max-width: 560px;">
+      <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D2745903938948631&show_text=false&width=560" width="100%" height="315" style="border: 4px solid var(--blue); border-radius: 15px; overflow:hidden; box-shadow: 0 10px 30px rgba(66, 133, 244, 0.2);" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+    </div>
+    
+    <a href="https://www.facebook.com/watch/?v=2745903938948631" target="_blank" class="btn red" style="color: #ffffff; padding: 14px 34px; font-size: 1.1rem; margin-bottom: 5rem;">Watch My Interview</a>
+
+    <h2 class="section-title">My interview published on National Daily Newspaper</h2>
+    
+    <img src="https://res.cloudinary.com/drkgvct2w/image/upload/v1773970415/500245779_1119686520174180_8459352114944038153_n_yl14we.jpg" alt="National Daily Newspaper Interview" style="max-width: 100%; width: 800px; height: auto; border: 6px solid var(--green); border-radius: 15px; box-shadow: 0 10px 40px rgba(52, 168, 83, 0.2);">
+
+  </section>
+
+  <section id="experience">
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="grid">
+      
+      <div class="card">
+        <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774786269/ezgif-47d3e4dda0b577e7_yuh84i.gif" alt="Branding & Marketing Intern">
+        <h3>Branding & Marketing Intern</h3>
+        <h4>Igloo Ice Cream Bangladesh</h4>
+        <ul>
+  <li>Supported brand activation and marketing campaigns by assisting in planning and execution, strengthening campaign delivery and aligning with core marketing principles</li>
+  <li>Provided administrative support including documentation, reporting, and tracking of marketing activities for internal review</li>
+  <li>Collaborated with cross-functional teams to support External Affairs-related coordination, ensuring alignment across stakeholders</li>
+  <li>Contributed to organizing marketing materials and logistics, ensuring efficient campaign execution in a fast-paced environment</li>
+</ul>
+      </div>
+
+      <div class="card">
+        <div class="scroll-img-container">
+          <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774786407/1720633034666_vejevo.jpg" alt="MBSTU Career Club Event 1">
+          <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774786405/maxresdefault_rpgi3l.jpg" alt="MBSTU Career Club Event 2">
+          <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774786406/1727989730131_uskynj.jpg" alt="MBSTU Career Club Event 3">
+        </div>
+        <h3>President</h3>
+        <h4>MBSTU Career Club</h4>
+        <ul>
+  <li>Led the planning and execution of 40+ on-ground events and community campaigns, focusing on health, hygiene, and social awareness</li>
+  <li>Coordinated the Healthy Food, Fair Price campaign, raising awareness about food adulteration in local Tangail bazaars</li>
+  <li>Organized Mosquito & Mpox Prevention campaigns in rural areas, engaging children, adults, and elderly communities on preventive practices</li>
+  <li>Managed the Rabies Awareness & Vaccination Camp on MBSTU campus in collaboration with animal health professionals</li>
+  <li>Prepared post-event reports, documentation, and impact summaries to measure outcomes and improve future campaigns</li>
+  <li>Built partnerships with local institutions, NGOs, and professionals, strengthening community engagement and campaign reach</li>
+</ul>
+      </div>
+
+      <div class="card">
+        <div class="scroll-img-container">
+          <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774786537/1630652896570_dlxg5g.jpg" alt="Digital Marketing Project 1">
+          <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774786537/private-suite_husyv6.webp" alt="Digital Marketing Project 2">
+          <img class="card-img" src="https://res.cloudinary.com/drkgvct2w/image/upload/v1774786537/flexible-desk_hwasyk.webp" alt="Digital Marketing Project 3">
+        </div>
+        <h3>Digital Marketing Executive</h3>
+        <h4>Nasah Companies</h4>
+        <ul>
+  <li>Edited 90+ promotional videos using CapCut and Adobe tools, improving audience retention</li>
+  <li>Managed Meta Ads campaigns, increasing engagement by 65% and generating qualified leads</li>
+</ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills & Impact</h2>
+    
+    <div class="impact-container" id="impact-trigger">
+      <div class="impact">
+        <div>
+          <h2 class="counter" data-target="40" data-direction="up">0</h2>
+          <p>Events Led</p>
+        </div>
+        <div>
+          <h2 class="counter" data-target="4" data-direction="up">0</h2>
+          <p>Field Campaigns</p>
+        </div>
+        <div>
+          <h2>Yes</h2>
+          <p>FMCG Experience</p>
+        </div>
+        <div>
+          <h2 class="counter" data-target="15" data-direction="up">0</h2>
+          <p>Stakeholders Coordinated</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <h3 style="font-family: Montserrat; color: var(--blue); margin-bottom: 1.5rem; font-size: 1.8rem;">Core Competencies</h3>
+        <div class="skills-list">
+            <div class="skill-pill">Brand Activation</div>
+            <div class="skill-pill">Field Coordination</div>
+            <div class="skill-pill">Campaign Execution</div>
+            <div class="skill-pill">Stakeholder Management</div>
+            <div class="skill-pill">Event Management</div>
+        </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="contact-wrapper">
+      <p>Interested in collaborating on brand activations, community programs, or discussing FMCG opportunities? Reach out below!</p>
+      
+      <div class="contact-links">
+        <a href="mailto:htahamidalif@gmail.com" class="btn blue" style="display: block; width: 100%; margin: 0;">Email Me</a>
+        <a href="https://linkedin.com/in/tahamid-alif-1743591b3" target="_blank" class="btn dark" style="display: block; width: 100%; margin: 0;">Connect on LinkedIn</a>
+        <a href="https://drive.google.com/uc?export=download&id=1PRvOACelONi_1jsk_SRKVnkepQ9jZtWk" class="btn yellow" style="display: block; width: 100%; margin: 0;">Download CV</a>
+        <a href="https://drive.google.com/uc?export=download&id=1nAh4QGGwwHmbFIIqzH2DzD2yfvKVDrmA" class="btn green" style="display: block; width: 100%; margin: 0;">Download Portfolio PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Tahamid Alif</h2>
+    <p>Dhaka, Bangladesh</p>
+    <p>Email: <a href="mailto:htahamidalif@gmail.com">htahamidalif@gmail.com</a></p>
+    <p>© 2026 Tahamid Alif. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // --- Mobile Hamburger Menu Logic ---
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburgerBtn.addEventListener('click', () => {
+      hamburgerBtn.classList.toggle('active');
+      navMenu.classList.toggle('show');
+    });
+
+    // --- Navigation functionality (Scroll Spy & Auto-close) ---
+    const navBtns = document.querySelectorAll(".nav-btn");
+
+    navBtns.forEach(btn => {
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute("href");
+        document.querySelector(targetId).scrollIntoView({
+            behavior: 'smooth'
+        });
+        
+        // Update active class
+        navBtns.forEach(b => b.classList.remove("active"));
+        this.classList.add("active");
+
+        // Close mobile menu if open
+        hamburgerBtn.classList.remove('active');
+        navMenu.classList.remove('show');
+      });
+    });
+
+    // Update active nav link on scroll
+    window.addEventListener("scroll", () => {
+      const sections = document.querySelectorAll("section");
+      let current = "";
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 250) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navBtns.forEach(btn => {
+        btn.classList.remove("active");
+        if (btn.getAttribute("href") === `#${current}`) {
+          btn.classList.add("active");
+        }
+      });
+    });
+
+    // --- Counter animation logic ---
+    const counters = document.querySelectorAll('.counter');
+    let hasAnimated = false;
+
+    const startCounter = () => {
+      if (hasAnimated) return;
+      hasAnimated = true;
+
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        let count = 0;
+
+        const update = () => {
+          const increment = target / 50; 
+
+          if (count < target) {
+            count += increment;
+            counter.innerText = Math.ceil(count) + "+";
+            setTimeout(update, 30);
+          } else {
+            counter.innerText = target + "+";
+          }
+        };
+
+        update();
+      });
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startCounter();
+          observer.disconnect();
+        }
+      });
+    });
+
+    // Trigger counter when the skills section is reached
+    observer.observe(document.querySelector("#impact-trigger"));
+  </script>
+</body>
+</html>
